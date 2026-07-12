@@ -1,0 +1,742 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 262 60% 12%;
+    --foreground: 0 0% 95%;
+
+    --card: 262 50% 16%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 262 50% 16%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 270 95% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 262 40% 22%;
+    --secondary-foreground: 270 80% 85%;
+
+    --muted: 262 30% 20%;
+    --muted-foreground: 260 15% 65%;
+
+    --accent: 280 100% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 262 30% 25%;
+    --input: 262 30% 25%;
+    --ring: 270 95% 65%;
+
+    --radius: 1rem;
+
+    --purple-glow: 270 95% 65%;
+    --purple-deep: 262 70% 8%;
+    --purple-light: 270 80% 80%;
+    --purple-mid: 262 70% 50%;
+    --purple-surface: 262 50% 18%;
+
+    --gradient-purple: linear-gradient(135deg, hsl(270 95% 65%), hsl(290 90% 60%));
+    --gradient-purple-dark: linear-gradient(135deg, hsl(262 70% 8%), hsl(262 60% 16%));
+    --gradient-purple-radial: radial-gradient(ellipse at 30% 20%, hsl(270 60% 25%) 0%, hsl(262 60% 12%) 70%);
+    --gradient-hero: linear-gradient(160deg, hsl(262 70% 8%) 0%, hsl(270 50% 18%) 50%, hsl(262 60% 12%) 100%);
+
+    --shadow-card: 0 4px 24px -4px hsl(270 95% 65% / 0.12);
+    --shadow-card-hover: 0 12px 40px -8px hsl(270 95% 65% / 0.3);
+    --shadow-purple-glow: 0 0 40px hsl(270 95% 65% / 0.35);
+    --shadow-purple-soft: 0 0 80px hsl(270 60% 50% / 0.15);
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 262 50% 10%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 270 95% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 262 40% 20%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 262 30% 25%;
+    --sidebar-ring: 270 95% 65%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .gradient-purple-bg {
+    background: var(--gradient-purple);
+  }
+
+  .gradient-purple-dark-bg {
+    background: var(--gradient-purple-dark);
+  }
+
+  .gradient-hero-bg {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-purple-text {
+    background: var(--gradient-purple);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-portfolio {
+    @apply rounded-2xl border p-6;
+    border-color: hsl(var(--border));
+    background: hsl(var(--purple-surface));
+    box-shadow: var(--shadow-card);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+  }
+
+  .card-portfolio:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-6px);
+    border-color: hsl(var(--primary) / 0.5);
+  }
+
+  .purple-pill {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium;
+    background: hsl(var(--primary) / 0.15);
+    color: hsl(var(--purple-light));
+    border: 1px solid hsl(var(--primary) / 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .purple-pill:hover {
+    background: hsl(var(--primary) / 0.25);
+    border-color: hsl(var(--primary) / 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px hsl(var(--primary) / 0.2);
+  }
+
+  .purple-glow-border {
+    box-shadow: var(--shadow-purple-glow);
+    border: 3px solid hsl(var(--primary));
+  }
+
+  .section-padding {
+    @apply py-12 sm:py-16 md:py-20 px-4 md:px-8 lg:px-16;
+  }
+
+  /* Ensure images are responsive by default */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .section-dark {
+    background: var(--gradient-purple-radial);
+  }
+
+  .section-deeper {
+    background: hsl(var(--purple-deep));
+  }
+
+  .btn-gradient {
+    background: var(--gradient-purple);
+    @apply text-primary-foreground font-semibold px-8 py-3 rounded-xl transition-all duration-300;
+    box-shadow: 0 4px 20px hsl(270 95% 65% / 0.4);
+  }
+
+  .btn-gradient:hover {
+    box-shadow: 0 6px 30px hsl(270 95% 65% / 0.6);
+    transform: translateY(-2px);
+  }
+
+  .fade-in-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+
+  .fade-in-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    animation: pulse-glow 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse-glow {
+    0% { opacity: 0.2; transform: scale(1); }
+    100% { opacity: 0.4; transform: scale(1.1); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .shimmer-border {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(90deg, transparent, hsl(270 95% 65% / 0.5), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+  }
+
+  .particle-bg {
+    background-image: radial-gradient(hsl(270 95% 65% / 0.07) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .typing-cursor {
+    animation: blink-cursor 0.8s step-end infinite;
+  }
+
+  @keyframes blink-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .skill-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    border-radius: 50%;
+    background: hsl(var(--primary) / 0.12);
+    border: 2px solid hsl(var(--primary) / 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    animation: fadeInScale 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .skill-badge:hover {
+    background: hsl(var(--primary) / 0.2);
+    border-color: hsl(var(--primary) / 0.8);
+    box-shadow: 0 0 30px hsl(270 95% 65% / 0.4), inset 0 0 30px hsl(270 95% 65% / 0.1);
+    transform: translateY(-8px) scale(1.05);
+  }
+
+  .skill-badge img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px hsl(270 95% 65% / 0.3));
+    transition: all 0.3s ease;
+  }
+
+  .skill-badge:hover img {
+    filter: drop-shadow(0 0 15px hsl(270 95% 65% / 0.6));
+  }
+
+  .skills-box {
+    padding: 1.5rem 1rem !important;
+  }
+
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .skills-box .overflow-x-auto::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .skills-box .overflow-x-auto::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .skills-box .overflow-x-auto::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.4);
+    border-radius: 3px;
+  }
+
+  .skills-box .overflow-x-auto::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.6);
+  }
+
+  /* Certificate Card Styles */
+  .cert-card-minimal {
+    background: hsl(var(--purple-surface));
+    border: 2px solid hsl(var(--primary) / 0.4);
+    border-radius: 1.5rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    animation: fadeInScale 0.6s ease-out forwards;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 24px -4px hsl(270 95% 65% / 0.12);
+  }
+
+  .cert-card-minimal:hover {
+    transform: translateY(-6px);
+    border-color: hsl(var(--primary) / 0.6);
+    box-shadow: 0 12px 40px -8px hsl(270 95% 65% / 0.3);
+    background: hsl(var(--purple-surface) / 1.2);
+  }
+
+  .cert-icon-container {
+    width: 80px;
+    height: 80px;
+    border-radius: 1.25rem;
+    background: var(--gradient-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    box-shadow: 0 4px 15px hsl(270 95% 65% / 0.3);
+  }
+
+  .cert-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+    margin: 0.5rem 0 0.3rem 0;
+    line-height: 1.4;
+  }
+
+  .cert-divider {
+    width: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent);
+    margin: 0.3rem 0;
+  }
+
+  .cert-issuer {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.95rem;
+    margin: 0.3rem 0;
+  }
+
+  .cert-date {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.85rem;
+    margin: 0.3rem 0;
+  }
+
+  .cert-button-group {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cert-view-btn,
+  .cert-download-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: hsl(var(--primary));
+    border: 2px solid hsl(var(--primary));
+    border-radius: 0.75rem;
+    background: transparent;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .cert-view-btn:hover,
+  .cert-download-btn:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 15px hsl(var(--primary) / 0.4);
+  }
+
+  /* Certificate Modal Styles */
+  .cert-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 0.8);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .cert-modal-content {
+    background: hsl(var(--background));
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    max-width: 850px;
+    width: 100%;
+    position: relative;
+    border: 2px solid hsl(var(--primary) / 0.3);
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .cert-modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    padding: 0.5rem;
+    background: hsl(var(--secondary));
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cert-modal-close:hover {
+    background: hsl(var(--primary) / 0.3);
+    transform: rotate(90deg);
+  }
+
+  .cert-modal-image {
+    width: 100%;
+    height: auto;
+    border-radius: 1.5rem 1.5rem 0 0;
+    display: block;
+  }
+
+  .cert-modal-default {
+    padding: 2rem;
+    background: hsl(var(--card));
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+
+  .cert-default-content {
+    border: 2px solid hsl(var(--primary) / 0.4);
+    border-radius: 1rem;
+    padding: 2rem;
+    background: hsl(var(--background));
+    text-align: center;
+  }
+
+  .cert-default-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+  }
+
+  .cert-company-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: hsl(15 100% 50%);
+    margin: 0;
+  }
+
+  .cert-company-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: hsl(220 60% 35%);
+    margin: 0;
+  }
+
+  .cert-default-title {
+    margin-bottom: 2rem;
+  }
+
+  .cert-certificate-text {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: hsl(220 60% 35%);
+    margin: 0;
+    letter-spacing: 0.05em;
+  }
+
+  .cert-certificate-subtext {
+    font-size: 1.1rem;
+    color: hsl(220 60% 45%);
+    margin: 0.5rem 0 0 0;
+  }
+
+  .cert-recipient-label {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: hsl(220 60% 40%);
+  }
+
+  .cert-recipient-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: hsl(220 60% 35%);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .cert-recognition-text {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: hsl(220 60% 40%);
+  }
+
+  .cert-program-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: hsl(220 60% 35%);
+  }
+
+  .cert-company-location {
+    font-size: 1rem;
+    color: hsl(220 60% 40%);
+    margin-bottom: 1.5rem;
+  }
+
+  .cert-date-text {
+    font-size: 0.95rem;
+    color: hsl(220 60% 40%);
+  }
+
+  .cert-modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    padding: 1.5rem;
+    border-top: 1px solid hsl(var(--border));
+    background: hsl(var(--secondary) / 0.3);
+  }
+
+  .cert-modal-action-btn {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 2px solid hsl(var(--primary));
+    border-radius: 0.75rem;
+    background: transparent;
+    color: hsl(var(--primary));
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .cert-modal-action-btn:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 15px hsl(var(--primary) / 0.4);
+  }
+
+  .cert-modal-action-close {
+    background: hsl(var(--secondary) / 0.5);
+    border-color: hsl(var(--muted-foreground) / 0.4);
+    color: hsl(var(--foreground));
+  }
+
+  .cert-modal-action-close:hover {
+    background: hsl(var(--secondary));
+    border-color: hsl(var(--foreground) / 0.5);
+  }
+
+
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hero Circle Animations */
+  @keyframes heroFloat {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes heroRotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes heroGlowPulse {
+    0%, 100% {
+      box-shadow: 0 0 30px hsl(270 95% 65% / 0.4), 0 0 60px hsl(270 95% 65% / 0.2);
+    }
+    50% {
+      box-shadow: 0 0 50px hsl(270 95% 65% / 0.6), 0 0 100px hsl(270 95% 65% / 0.3);
+    }
+  }
+
+  @keyframes heroParallax {
+    0%, 100% {
+      transform: translateX(0px) scale(1);
+    }
+    50% {
+      transform: translateX(3px) scale(1.02);
+    }
+  }
+
+  /* Hero Circle Styles */
+  .hero-circle-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .hero-circle-container {
+      width: 380px;
+      height: 380px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-circle-container {
+      width: 420px;
+      height: 420px;
+    }
+  }
+
+  /* Rotating gradient ring */
+  .hero-circle-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      #ff13ff,
+      #7b2cff,
+      #00d4ff,
+      #ff13ff
+    );
+    animation: heroRotate 10s linear infinite;
+    opacity: 0.62;
+    filter: blur(3px);
+    box-shadow: 0 0 24px rgba(255, 19, 255, 0.16), 0 0 56px rgba(0, 212, 255, 0.08);
+  }
+
+  /* Main circle with glow effect */
+  .hero-circle {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: hsl(var(--background));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: heroFloat 4.5s ease-in-out infinite, heroGlowPulse 3s ease-in-out infinite;
+    box-shadow:
+      inset 0 0 12px rgba(255, 255, 255, 0.04),
+      0 0 18px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .hero-profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center 40%;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border-radius: 50%;
+    transform: scale(1.12);
+    transition: transform 0.45s ease, opacity 0.35s ease;
+    display: block;
+    will-change: transform;
+  }
+
+  /* Subtle hover tweak while keeping overall hover scale on the circle */
+  .hero-circle-container:hover .hero-profile-image {
+    transform: scale(1.12);
+  }
+
+  /* Outer glow effect */
+  .hero-circle-glow {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 19, 255, 0.18) 0%, rgba(123, 44, 255, 0.10) 30%, rgba(0, 212, 255, 0.06) 55%, transparent 90%);
+    filter: blur(18px);
+    animation: heroGlowPulse 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Hover scale effect on circle container */
+  .hero-circle-container:hover .hero-circle {
+    transform: scale(1.05);
+    animation: heroFloat 3s ease-in-out infinite, heroGlowPulse 2s ease-in-out infinite;
+  }
+}

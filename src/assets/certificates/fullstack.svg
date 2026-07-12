@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18062f" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="36" fill="url(#bg)" />
+  <rect x="52" y="52" width="1096" height="696" rx="28" fill="rgba(255,255,255,0.08)" />
+  <circle cx="220" cy="230" r="100" fill="rgba(255,255,255,0.12)" />
+  <circle cx="980" cy="590" r="140" fill="rgba(255,255,255,0.1)" />
+  <text x="600" y="260" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700">Full Stack Developer Intern</text>
+  <text x="600" y="340" text-anchor="middle" fill="#efe7ff" font-family="Segoe UI, Arial, sans-serif" font-size="28">Infosys Spring Boot</text>
+  <text x="600" y="410" text-anchor="middle" fill="#e2d3ff" font-family="Segoe UI, Arial, sans-serif" font-size="24">Certificate Preview</text>
+  <rect x="320" y="470" width="560" height="90" rx="18" fill="rgba(255,255,255,0.16)" />
+  <text x="600" y="525" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600">Verified Achievement</text>
+</svg>
