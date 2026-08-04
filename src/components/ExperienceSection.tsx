@@ -13,7 +13,7 @@ const experiences: TimelineItem[] = [
   {
     id: 1,
     title: "Data Science Trainee",
-    company: "Techies Magnifier Technologies ",
+    company: "Techies Magnifier Technologies",
     duration: "November 2025 - February 2026",
     description: "Description placeholder for your experience and responsibilities.",
   },
@@ -27,7 +27,7 @@ const experiences: TimelineItem[] = [
   {
     id: 3,
     title: "Web Development Intern",
-    company: "System Tron ",
+    company: "System Tron",
     duration: "June 2025 - July 2025",
     description: "Description placeholder for your experience and responsibilities.",
   },
@@ -57,23 +57,36 @@ const ExperienceSection = () => {
         </p>
 
         {/* Timeline Container */}
-        <div className="max-w-3xl mx-auto">
-          {/* Timeline Line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-primary via-primary/50 to-transparent rounded-full" style={{ top: '200px' }} />
+        <div className="max-w-3xl mx-auto relative">
+          {/* Timeline Line - left-aligned on mobile, centered on desktop */}
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 -translate-x-1/2 bg-gradient-to-b from-primary via-primary/50 to-transparent rounded-full" />
 
           {/* Timeline Items */}
-          <div className="space-y-12 relative">
+          <div className="space-y-10 md:space-y-12 relative">
             {experiences.map((exp, index) => (
-              <div key={exp.id} className="relative" style={{ animationDelay: `${index * 0.15}s` }}>
-                {/* Timeline Dot */}
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 rounded-full bg-primary border-4 border-background shadow-lg z-10" style={{ top: '8px', boxShadow: '0 0 20px hsl(270 95% 65% / 0.6)' }} />
+              <div key={exp.id} className="relative">
+                {/* Timeline Dot - left-aligned on mobile, centered on desktop */}
+                <div
+                  className="absolute left-4 md:left-1/2 top-2 w-5 h-5 -translate-x-1/2 rounded-full bg-primary border-4 border-background shadow-lg z-10"
+                  style={{ boxShadow: '0 0 20px hsl(270 95% 65% / 0.6)' }}
+                />
 
-                {/* Card - Alternating left and right */}
-                <div className={`flex ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
-                  <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
+                {/* Card - stacked on mobile, alternating left/right on desktop */}
+                <div className={`flex justify-start ${index % 2 === 0 ? 'md:justify-start' : 'md:justify-end'}`}>
+                  <div
+                    className={`w-full pl-12 md:pl-0 md:w-1/2 ${
+                      index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'
+                    }`}
+                  >
                     <div className="experience-card group">
-                      <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: 'radial-gradient(circle at 30% 30%, hsl(270 95% 65% / 0.1), transparent)', pointerEvents: 'none' }} />
-                      
+                      <div
+                        className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                        style={{
+                          background: 'radial-gradient(circle at 30% 30%, hsl(270 95% 65% / 0.1), transparent)',
+                          pointerEvents: 'none',
+                        }}
+                      />
+
                       <div className="relative">
                         <div className="flex items-start gap-3 mb-3">
                           <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0 border border-primary/40">
@@ -84,7 +97,7 @@ const ExperienceSection = () => {
                             <p className="text-sm text-primary">{exp.company}</p>
                           </div>
                         </div>
-                        
+
                         <p className="text-xs text-muted-foreground mb-3 font-medium">{exp.duration}</p>
                         <p className="text-sm text-muted-foreground leading-relaxed">{exp.description}</p>
                       </div>
@@ -110,12 +123,6 @@ const ExperienceSection = () => {
           box-shadow: 0 12px 40px -8px hsl(270 95% 65% / 0.3);
           transform: translateY(-4px) scale(1.02);
           border-color: hsl(var(--primary) / 0.5);
-        }
-
-        @media (max-width: 768px) {
-          .experience-card {
-            width: 100% !important;
-          }
         }
       `}</style>
     </section>
