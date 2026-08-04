@@ -59,10 +59,10 @@ const ProjectsSection = () => {
       <div className="glow-orb w-48 h-48 top-20 right-20 bg-accent" style={{ animationDelay: '1.5s' }} />
 
       <div className="container mx-auto relative z-10" ref={ref}>
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-center mb-4 text-foreground">
-          My <span className="gradient-purple-text">Projects</span>
+        <h2 className="font-display text-4xl md:text-6xl lg:text-[5rem] font-black leading-[0.9] tracking-[-0.06em] text-left text-white mb-4">
+          My Projects
         </h2>
-        <div className="w-16 h-1 gradient-purple-bg rounded-full mx-auto mb-12" />
+        <div className="w-16 h-1 gradient-purple-bg rounded-full mb-12" />
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, i) => (

@@ -24,10 +24,10 @@ const ContactSection = () => {
       <div className="glow-orb w-48 h-48 bottom-10 left-20 bg-accent" style={{ animationDelay: '2s' }} />
 
       <div className="container mx-auto relative z-10" ref={ref}>
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-center mb-4 text-foreground">
-          Get In <span className="gradient-purple-text">Touch</span>
+        <h2 className="font-display text-4xl md:text-6xl lg:text-[5rem] font-black leading-[0.9] tracking-[-0.06em] text-left text-white mb-4">
+          Get In Touch
         </h2>
-        <div className="w-16 h-1 gradient-purple-bg rounded-full mx-auto mb-12" />
+        <div className="w-16 h-1 gradient-purple-bg rounded-full mb-12" />
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
           {/* Form */}

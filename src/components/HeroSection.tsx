@@ -1,5 +1,6 @@
 import { Download, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
+import profileBackground from "../assets/profile/profile-background.jpg";
 import profileImg from "../assets/profile-transparent.png";
 
 const roles = [
@@ -54,6 +55,7 @@ const HeroSection = () => {
               
               {/* Main circle with glow */}
               <div className="hero-circle">
+                <img src={profileBackground} alt="" className="hero-profile-background" />
                 <img src={profileImg} alt="Profile" className="hero-profile-image" />
               </div>
 

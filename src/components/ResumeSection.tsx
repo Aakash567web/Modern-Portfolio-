@@ -10,10 +10,10 @@ const ResumeSection = () => {
       <div className="glow-orb w-64 h-64 bottom-0 right-10 bg-accent" style={{ animationDelay: '1s' }} />
 
       <div className="container mx-auto relative z-10" ref={ref}>
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-center mb-4 text-foreground">
-          My <span className="gradient-purple-text">Resume</span>
+        <h2 className="font-display text-4xl md:text-6xl lg:text-[5rem] font-black leading-[0.9] tracking-[-0.06em] text-left text-white mb-4">
+          My Resume
         </h2>
-        <div className="w-16 h-1 gradient-purple-bg rounded-full mx-auto mb-12" />
+        <div className="w-16 h-1 gradient-purple-bg rounded-full mb-12" />
 
         <div className="max-w-2xl mx-auto">
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

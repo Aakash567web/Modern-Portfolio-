@@ -5,10 +5,10 @@ import aiMl from "@/assets/certificates/ai-ml.jpg";
 import generativeAi from "@/assets/certificates/generative-ai.jpg";
 import blockchain from "@/assets/certificates/blockchain.jpg";
 import awsCloud from "@/assets/certificates/aws-cloud.jpg";
-import fullStack from "@/assets/certificates/fullstack.svg";
+import springBootDeveloperInternship from "@/assets/certificates/spring-boot-developer-internship.png";
 import android from "@/assets/certificates/android.jpg";
 import cybersecurity from "@/assets/certificates/cybersecurity.jpg";
-import frontend from "@/assets/certificates/frontend.svg";
+import frontendDevelopmentInternship from "@/assets/certificates/frontend-development-internship.png";
 import dataAnalytics from "@/assets/certificates/data-analytics.jpg";
 import codsoft from "@/assets/certificates/codsoft.jpg";
 import systemtron from "@/assets/certificates/systemtron.jpg";
@@ -17,6 +17,10 @@ import ibmSkillsbuild from "@/assets/certificates/ibm-skillsbuild.jpg";
 import codealpha from "@/assets/certificates/codealpha.jpg";
 import naanMudhalvan from "@/assets/certificates/naan-mudhalvan.jpg";
 import naanMudhalvanMicrosoft from "@/assets/certificates/naan-mudhalvan-microsoft.jpg";
+import communicationSkills from "@/assets/certificates/communication-skills.jpg";
+import resumeWriting from "@/assets/certificates/resume-writing.jpg";
+import interviewSkills from "@/assets/certificates/interview-skills.jpg";
+import tcsIonCommunicationSkills from "@/assets/certificates/tcs-ion-communication-skills.jpg";
 
 interface Certificate {
   id: number;
@@ -63,11 +67,11 @@ const certificates: Certificate[] = [
   },
   {
     id: 5,
-    title: "Spring Boot Developer Intern",
-    issuer: "Infosys Spring Boot",
+    title: "Spring Rest Developer Intern",
+    issuer: "Infosys Spring Board",
     duration: "September 25, 2025",
     date: " September 25, 2025",
-    image: "https://media.licdn.com/dms/image/v2/D5622AQHmh4yqiugh_w/feedshare-shrink_800/B56Zroic6jHYAg-/0/1764837938218?e=1785369600&v=beta&t=Z6-wbYbCy7oNsfn8xvPYi6b8qM2pZEIRjBehruZMjZI",
+    image: springBootDeveloperInternship,
   },
   {
     id: 6,
@@ -91,7 +95,7 @@ const certificates: Certificate[] = [
     issuer: "Navodita infotech",
     duration: "September 1, 2025 - September 30, 2025",
     date: "September 1, 2025 - September 30, 2025",
-    image: "https://media.licdn.com/dms/image/v2/D5622AQHKwBYqcPFliw/feedshare-shrink_800/B56ZmgVOdAI8Ag-/0/1759331544620?e=1785369600&v=beta&t=mpZ4voN9cor4JZ5ME3lo7SSMKH1dMXDyC1u_fvIxhR0",
+    image: frontendDevelopmentInternship,
   },
   {
     id: 9,
@@ -111,7 +115,7 @@ const certificates: Certificate[] = [
   },
   {
     id: 11,
-    title: "Data Science Intern",
+    title: "Web Development Intern",
     issuer: "Systemtron",
     duration: "June 30,2025 - 27 july 2025",
     date: "June 30,2025 - 27 july 2025",
@@ -157,6 +161,34 @@ const certificates: Certificate[] = [
     date: "",
     image: naanMudhalvanMicrosoft,
   },
+  {
+    id: 17,
+    title: "Communication Skills",
+    issuer: "LinkedIn",
+    duration: "July 2026",
+    image: communicationSkills,
+  },
+  {
+    id: 18,
+    title: "Resume Writing Skills",
+    issuer: "LinkedIn",
+    duration: "July 2026",
+    image: resumeWriting,
+  },
+  {
+    id: 19,
+    title: "Interview Skills",
+    issuer: "LinkedIn",
+    duration: "July 2026",
+    image: interviewSkills,
+  },
+  {
+    id: 20,
+    title: "TCS iON Communication Skills",
+    issuer: "TCS iON",
+    duration: "July 2026",
+    image: tcsIonCommunicationSkills,
+  },
 ];
 
 const CertificatesSection = () => {
@@ -193,11 +225,11 @@ const CertificatesSection = () => {
         <div className="glow-orb w-72 h-72 top-10 left-10 bg-primary" style={{ animationDelay: '0.5s' }} />
 
         <div className="container mx-auto relative z-10" ref={ref}>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-center mb-4 text-foreground">
-            <Award className="inline-block mr-2 text-primary" size={36} />
-            <span className="gradient-purple-text">Certificates</span>
+          <h2 className="font-display text-4xl md:text-6xl lg:text-[5rem] font-black leading-[0.9] tracking-[-0.06em] text-left text-white mb-4 flex items-center gap-3">
+            <Award className="inline-block text-primary" size={36} />
+            <span>Certificates</span>
           </h2>
-          <div className="w-16 h-1 gradient-purple-bg rounded-full mx-auto mb-12" />
+          <div className="w-16 h-1 gradient-purple-bg rounded-full mb-12" />
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {certificates.map((cert, i) => (
